@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="bn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#176b55"><title>আমার বই ব্যবসা</title>
+<style>
+:root{font-family:system-ui,"Noto Sans Bengali",sans-serif;color:#17251f;background:#f3f7f5}*{box-sizing:border-box}body{margin:0;padding:15px;max-width:650px;margin:auto}.head{background:#176b55;color:white;padding:18px;border-radius:17px;margin-bottom:13px}.head h2{margin:0 0 4px}.muted{color:#64756d;font-size:13px}.stats{display:grid;grid-template-columns:1fr 1fr;gap:9px}.card{background:white;border:1px solid #dce8e1;border-radius:13px;padding:13px;margin-bottom:10px}.stat{font-size:22px;font-weight:750}.tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;margin:12px 0}.tabs button{padding:10px 3px;font-size:12px}.tab.active,button.primary{background:#176b55;color:white;border-color:#176b55}button,input,select{font:inherit;border-radius:9px;padding:10px;border:1px solid #cbd9d1}button{background:#edf3ef;color:#18392c;font-weight:650}input,select{width:100%;background:white;margin:4px 0 10px}.field{font-size:13px;font-weight:650}section[hidden]{display:none}.row{display:flex;justify-content:space-between;gap:8px;align-items:center}.small{font-size:12px}.item{border-top:1px solid #e5ece8;padding:10px 0}.actions{display:flex;gap:5px;flex-wrap:wrap}.actions button{font-size:12px;padding:7px}.green{color:#08784b;font-weight:700}.danger{color:#a33}.wide{width:100%}h3{font-size:16px;margin:4px 0 10px}
+</style></head><body>
+<div class="head"><h2>📚 আমার বই ব্যবসা</h2><div>ব্যক্তিগত হিসাব • ইন্টারনেট ছাড়াই ব্যবহার</div></div>
+<div class="stats">
+<div class="card"><div class="muted">স্টকে বই</div><div class="stat" id="stock">0</div></div>
+<div class="card"><div class="muted">মোট বিক্রির আয়</div><div class="stat" id="revenue">৳0</div></div>
+<div class="card"><div class="muted">বিক্রির লাভ</div><div class="stat" id="profit">৳0</div></div>
+<div class="card"><div class="muted">কাস্টমারের পাওনা</div><div class="stat" id="dueTotal">৳0</div></div>
+</div>
+<div class="tabs">
+<button class="tab active" data-tab="books">📚 বই</button><button class="tab" data-tab="sell">🛒 বিক্রি</button><button class="tab" data-tab="dues">👤 বাকি</button><button class="tab" data-tab="reports">📊 রিপোর্ট</button>
+</div>
+<section id="books">
+<div class="card"><h3>নতুন বই / স্টক যোগ</h3><div class="field">বইয়ের নাম</div><input id="bname" placeholder="বইয়ের নাম"><div class="stats"><div><div class="field">ক্রয়মূল্য (৳)</div><input id="bcost" type="number" min="0"></div><div><div class="field">বিক্রয়মূল্য (৳)</div><input id="bprice" type="number" min="0"></div></div><div class="field">পরিমাণ</div><input id="bqty" type="number" min="1" value="1"><button class="primary wide" id="addBook">+ বই যোগ করো</button></div>
+<div class="card"><h3>বইয়ের স্টক তালিকা</h3><input id="bookSearch" placeholder="বই খুঁজুন"><div id="bookList"></div></div>
+</section>
+<section id="sell" hidden>
+<div class="card"><h3>নতুন বিক্রি</h3><div class="field">বই নির্বাচন</div><select id="sbook"></select><div class="field">পরিমাণ</div><input id="sqty" type="number" min="1" value="1"><div class="field">ক্রেতার নাম (ঐচ্ছিক)</div><input id="buyer" placeholder="ক্রেতার নাম"><div class="field">প্রাপ্ত টাকা (ফাঁকা রাখলে পুরো টাকা পাওয়া হয়েছে)</div><input id="paid" type="number" min="0" placeholder="প্রাপ্ত টাকা"><div id="salePreview" class="muted">বই নির্বাচন করো</div><button class="primary wide" id="addSale">বিক্রি নিশ্চিত করো</button></div>
+<div class="card"><h3>বিক্রির ইতিহাস</h3><div id="salesList"></div></div>
+</section>
+<section id="dues" hidden>
+<div class="card"><h3>পাওনা যোগ</h3><div class="field">কাস্টমারের নাম</div><input id="dname" placeholder="নাম"><div class="field">মোবাইল (ঐচ্ছিক)</div><input id="dphone" placeholder="মোবাইল নম্বর"><div class="field">পাওনা টাকা</div><input id="damount" type="number" min="1"><button class="primary wide" id="addDue">পাওনা যোগ করো</button></div>
+<div class="card"><h3>পাওনা ও আদায়ের তালিকা</h3><div id="dueList"></div></div>
+</section>
+<section id="reports" hidden>
+<div class="card"><h3>ব্যবসার সারাংশ</h3><div id="reportRows"></div></div>
+<div class="card"><h3>অন্যান্য খরচ</h3><input id="expName" placeholder="খরচের বিবরণ"><input id="expAmount" type="number" min="1" placeholder="টাকা"><button class="primary wide" id="addExpense">খরচ যোগ করো</button><div id="expenseList"></div></div>
+<div class="card"><h3>ডেটা ব্যাকআপ</h3><p class="muted">নিয়মিত ব্যাকআপ রাখবে। ফোন পরিবর্তন বা অ্যাপের ডেটা মুছে গেলে ব্যাকআপ থেকে ফিরিয়ে আনতে পারবে।</p><button class="primary wide" id="backup">⬇ ব্যাকআপ ডাউনলোড</button><div class="field" style="margin-top:12px">ব্যাকআপ থেকে ফিরিয়ে আনো</div><input id="restore" type="file" accept=".json,application/json"><button class="wide danger" id="reset">সব হিসাব মুছে ফেলো</button></div>
+</section>
+<div id="notice" class="muted" role="status"></div>
+<script>
+(()=>{
+const $=id=>document.getElementById(id),key='amar_book_business_v1';let data={books:[],sales:[],dues:[],expenses:[]};
+try{let d=JSON.parse(localStorage.getItem(key)||'null');if(d&&['books','sales','dues','expenses'].every(k=>Array.isArray(d[k])))data=d}catch(e){}
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7),money=n=>'৳'+Number(n||0).toLocaleString('en-IN',{maximumFractionDigits:2}),sum=a=>a.reduce((s,n)=>s+n,0),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function save(){try{localStorage.setItem(key,JSON.stringify(data));render()}catch(e){alert('সংরক্ষণ করা যায়নি। ব্যাকআপ নাও।')}}
+function msg(s){$('notice').textContent=s}
+function render(){
+let stock=sum(data.books.map(b=>b.qty)),rev=sum(data.sales.map(s=>s.total)),prof=sum(data.sales.map(s=>s.profit)),due=sum(data.dues.map(d=>d.amount)),exp=sum(data.expenses.map(e=>e.amount));
+$('stock').textContent=stock;$('revenue').textContent=money(rev);$('profit').textContent=money(prof);$('dueTotal').textContent=money(due);
+$('bookList').innerHTML=data.books.filter(b=>b.name.toLowerCase().includes(($('bookSearch').value||'').toLowerCase())).map(b=>`<div class="item"><b>${esc(b.name)}</b><div class="muted">স্টক ${b.qty} টি · ক্রয় ${money(b.cost)} · বিক্রয় ${money(b.price)}</div><div class="actions"><button data-restock="${b.id}">স্টক বাড়াও</button><button data-delbook="${b.id}">মুছুন</button></div></div>`).join('')||'<p class="muted">বই যোগ করা হয়নি।</p>';
+$('sbook').innerHTML='<option value="">বই নির্বাচন</option>'+data.books.filter(b=>b.qty>0).map(b=>`<option value="${b.id}">${esc(b.name)} (স্টক ${b.qty})</option>`).join('');
+$('salesList').innerHTML=data.sales.slice().reverse().map(s=>`<div class="item"><b>${esc(s.name)}</b><div class="muted">${esc(s.date)} · ${s.qty} টি · ${esc(s.buyer||'সাধারণ ক্রেতা')}</div>${money(s.total)} · লাভ ${money(s.profit)}</div>`).join('')||'<p class="muted">বিক্রির রেকর্ড নেই।</p>';
+$('dueList').innerHTML=data.dues.map(d=>`<div class="item row"><div><b>${esc(d.name)}</b><div class="muted">${esc(d.phone)} · ${money(d.amount)}</div></div><div class="actions"><button data-pay="${d.id}">আদায়</button><button data-deldue="${d.id}">মুছুন</button></div></div>`).join('')||'<p class="muted">কোনো পাওনা নেই।</p>';
+$('reportRows').innerHTML=[['মোট কেনা',sum(data.books.map(b=>b.bought))+' টি'],['মোট বিক্রি',sum(data.sales.map(s=>s.qty))+' টি'],['বিক্রির আয়',money(rev)],['বিক্রির লাভ',money(prof)],['অন্যান্য খরচ',money(exp)],['খরচ বাদে লাভ',money(prof-exp)]].map(x=>`<div class="row item"><span class="muted">${x[0]}</span><b>${x[1]}</b></div>`).join('');
+$('expenseList').innerHTML=data.expenses.map(e=>`<div class="row item"><span>${esc(e.name)}</span><b>${money(e.amount)}</b></div>`).join('');
+preview();
+}
+function preview(){let b=data.books.find(x=>x.id===$('sbook').value),q=+$('sqty').value||0;$('salePreview').textContent=b?`মোট বিক্রি ${money(b.price*q)} | সম্ভাব্য লাভ ${money((b.price-b.cost)*q)}`:'বই নির্বাচন করো'}
+document.querySelectorAll('#bookbiz .tab').forEach(()=>{});
+document.querySelectorAll('.tab').forEach(btn=>btn.addEventListener('click',()=>{document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x===btn));['books','sell','dues','reports'].forEach(t=>$(t).hidden=t!==btn.dataset.tab);render()}));
+$('addBook').onclick=()=>{let name=$('bname').value.trim(),cost=+$('bcost').value,price=+$('bprice').value,q=+$('bqty').value;if(!name||$('bcost').value===''||$('bprice').value===''||cost<0||price<0||!Number.isInteger(q)||q<1)return msg('সঠিক বইয়ের তথ্য দাও।');let b=data.books.find(x=>x.name.toLowerCase()===name.toLowerCase()&&x.cost===cost&&x.price===price);if(b){b.qty+=q;b.bought+=q}else data.books.push({id:uid(),name,cost,price,qty:q,bought:q});['bname','bcost','bprice'].forEach(x=>$(x).value='');$('bqty').value=1;msg('বই যোগ হয়েছে।');save()};
+$('addSale').onclick=()=>{let b=data.books.find(x=>x.id===$('sbook').value),q=+$('sqty').value,paid=$('paid').value===''?null:+$('paid').value;if(!b||!Number.isInteger(q)||q<1||q>b.qty)return msg('বই বা পরিমাণ ঠিক করো।');let total=q*b.price;if(paid!==null&&(paid<0||paid>total))return msg('প্রাপ্ত টাকার পরিমাণ ঠিক নয়।');b.qty-=q;data.sales.push({id:uid(),name:b.name,qty:q,total,profit:q*(b.price-b.cost),buyer:$('buyer').value.trim(),date:new Date().toLocaleString('bn-BD')});if(paid!==null&&paid<total)data.dues.push({id:uid(),name:$('buyer').value.trim()||'অজ্ঞাত ক্রেতা',phone:'',amount:total-paid});$('sqty').value=1;$('paid').value=$('buyer').value='';msg('বিক্রির হিসাব সংরক্ষিত।');save()};
+$('sbook').onchange=preview;$('sqty').oninput=preview;$('bookSearch').oninput=render;
+$('bookList').onclick=e=>{let r=e.target.dataset.restock,d=e.target.dataset.delbook;if(r){let q=prompt('আর কতটি বই যোগ করবে?');if(q===null)return;q=Number(q);if(!Number.isInteger(q)||q<1)return msg('সঠিক পরিমাণ দাও।');let b=data.books.find(x=>x.id===r);b.qty+=q;b.bought+=q;save()}if(d&&confirm('বইয়ের রেকর্ড মুছবে?')){data.books=data.books.filter(x=>x.id!==d);save()}};
+$('addDue').onclick=()=>{let name=$('dname').value.trim(),amount=+$('damount').value;if(!name||!Number.isFinite(amount)||amount<=0)return msg('নাম ও সঠিক পাওনা দাও।');data.dues.push({id:uid(),name,phone:$('dphone').value.trim(),amount});['dname','dphone','damount'].forEach(x=>$(x).value='');save()};
+$('dueList').onclick=e=>{let p=e.target.dataset.pay,d=e.target.dataset.deldue;if(p){let item=data.dues.find(x=>x.id===p),v=prompt('কত টাকা আদায় হয়েছে?',item.amount);if(v===null)return;v=Number(v);if(!Number.isFinite(v)||v<=0||v>item.amount)return msg('সঠিক টাকা দাও।');item.amount-=v;if(!item.amount)data.dues=data.dues.filter(x=>x.id!==p);save()}if(d&&confirm('পাওনার রেকর্ড মুছবে?')){data.dues=data.dues.filter(x=>x.id!==d);save()}};
+$('addExpense').onclick=()=>{let name=$('expName').value.trim(),amount=+$('expAmount').value;if(!name||!Number.isFinite(amount)||amount<=0)return msg('খরচের তথ্য দাও।');data.expenses.push({id:uid(),name,amount});$('expName').value=$('expAmount').value='';save()};
+$('backup').onclick=()=>{let blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='amar-book-business-backup.json';a.click();URL.revokeObjectURL(url);msg('ব্যাকআপ ডাউনলোড শুরু হয়েছে।')};
+$('restore').onchange=async e=>{try{let d=JSON.parse(await e.target.files[0].text());if(!d||!['books','sales','dues','expenses'].every(k=>Array.isArray(d[k])))throw 0;if(confirm('বর্তমান হিসাবের বদলে ব্যাকআপ বসবে। চালিয়ে যাবে?')){data=d;save();msg('ব্যাকআপ ফিরিয়ে আনা হয়েছে')}}catch(_){msg('সঠিক ব্যাকআপ ফাইল নির্বাচন করো')}e.target.value=''};
+$('reset').onclick=()=>{if(confirm('সব হিসাব মুছে যাবে। নিশ্চিত?')){data={books:[],sales:[],dues:[],expenses:[]};save()}};
+render();
+})();
+</script></body></html>
