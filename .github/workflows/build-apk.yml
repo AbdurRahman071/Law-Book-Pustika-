@@ -19,25 +19,19 @@ jobs:
           distribution: temurin
           java-version: 17
 
-      - name: Extract Android project
-        run: |
-          unzip -o Amar-Book-Business-Android-Project.zip -d extracted
-          WRAPPER=$(find extracted -type f -name gradlew -print -quit)
-          if [ -z "$WRAPPER" ]; then
-            echo "Gradle wrapper not found"
-            exit 1
-          fi
-          PROJECT_DIR=$(dirname "$WRAPPER")
-          echo "PROJECT_DIR=$PROJECT_DIR" >> "$GITHUB_ENV"
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.9'
+
+      - name: Extract project
+        run: unzip -o Amar-Book-Business-Android-Project.zip -d extracted
 
       - name: Build APK
-        run: |
-          cd "$PROJECT_DIR"
-          chmod +x gradlew
-          ./gradlew assembleDebug
+        run: gradle -p extracted/Amar-Book-Business assembleDebug
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
           name: Amar-Book-Business-APK
-          path: ${{ env.PROJECT_DIR }}/app/build/outputs/apk/debug/*.apk
+          path: extracted/Amar-Book-Business/app/build/outputs/apk/debug/*.apk
